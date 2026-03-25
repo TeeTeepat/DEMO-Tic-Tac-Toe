@@ -1,0 +1,142 @@
+/* ── Layout ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 2rem 1rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+/* ── Difficulty ── */
+.difficulty {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.diffBtn {
+  padding: 0.4rem 1.1rem;
+  border-radius: 9999px;
+  border: 2px solid #334155;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.diffBtn:hover { border-color: #60a5fa; color: #60a5fa; }
+.diffBtn.active { border-color: #a78bfa; background: #a78bfa22; color: #a78bfa; }
+
+/* ── Scores ── */
+.scores {
+  display: flex;
+  gap: 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.scoreX { color: #60a5fa; }
+.scoreDraw { color: #94a3b8; }
+.scoreO { color: #f87171; }
+
+/* ── Status ── */
+.status {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  min-height: 1.8rem;
+  transition: transform 0.2s;
+}
+.status.celebrate {
+  animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── Board ── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  background: #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 0 40px #0f172a;
+}
+
+/* ── Square ── */
+.square {
+  width: clamp(80px, 20vw, 110px);
+  height: clamp(80px, 20vw, 110px);
+  border-radius: 12px;
+  border: 2px solid #334155;
+  background: #0f172a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.square:hover:not(.disabled) { border-color: #60a5fa; background: #1e3a5f; }
+.square.disabled { cursor: default; }
+
+.square.winning {
+  border-color: #34d399;
+  background: #064e3b;
+  animation: glow 0.6s ease-in-out infinite alternate;
+}
+
+/* ── Piece ── */
+.piece {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 900;
+  display: inline-block;
+  animation: drop 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.square.x .piece { color: #60a5fa; }
+.square.o .piece { color: #f87171; }
+
+/* ── Reset ── */
+.reset {
+  margin-top: 0.5rem;
+  padding: 0.6rem 2.2rem;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  box-shadow: 0 4px 20px #a78bfa44;
+}
+.reset:hover { opacity: 0.85; transform: scale(1.04); }
+.reset:active { transform: scale(0.97); }
+
+/* ── Animations ── */
+@keyframes drop {
+  from { transform: scale(0) rotate(-15deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 6px #34d399; }
+  to   { box-shadow: 0 0 22px #34d399, 0 0 40px #34d39944; }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
