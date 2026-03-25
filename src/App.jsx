@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import PropTypes from 'prop-types'
 import { checkWinner, getAIMove } from './utils/ai'
 import { sounds } from './utils/sounds'
 import styles from './App.module.css'
@@ -16,6 +17,13 @@ function Square({ value, onClick, winning, disabled }) {
       <span className={value ? styles.piece : ''}>{value}</span>
     </button>
   )
+}
+
+Square.propTypes = {
+  value: PropTypes.string,
+  onClick: PropTypes.func.isRequired,
+  winning: PropTypes.bool,
+  disabled: PropTypes.bool,
 }
 
 export default function App() {
